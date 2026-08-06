@@ -1,5 +1,4 @@
 ---
-import SideBarFooter from "./SideBarFooter.astro";
 import { Image } from "astro:assets";
 import SideBarMenu from "./SideBarMenu.astro";
 const { sideBarActiveItemID } = Astro.props;
@@ -7,15 +6,21 @@ const { sideBarActiveItemID } = Astro.props;
 
 <div class="drawer-side z-40">
   <label for="my-drawer" class="drawer-overlay"></label>
-  <aside class="px-2 pt-2 h-auto min-h-full w-[19rem] bg-base-200/65 backdrop-blur-md text-base-content flex flex-col border-r border-base-300">
-    <div class="w-fit mx-auto mt-5 mb-6">
-      <div class="avatar profile-static transition ease-in-out block m-auto">
-        <div class="w-[8.5rem] rounded-xl overflow-hidden profile-image bg-white">
-          <Image class="rounded-xl" format="webp" width={300} height={300} src="/profile.png" alt="Profile image" />
-        </div>
+  <aside class="h-auto min-h-full w-[17rem] bg-base-200 text-base-content flex flex-col border-r border-base-300">
+    <div class="px-5 pt-9 pb-6">
+      <Image
+        class="w-24 h-24 rounded-full object-cover border border-base-300"
+        format="webp"
+        width={300}
+        height={300}
+        src="/profile.png"
+        alt="Gautham Adamane Pallathadka"
+      />
+      <div class="mt-4 font-display text-[1.05rem] font-semibold leading-snug">Gautham Adamane Pallathadka</div>
+      <div class="text-xs text-base-content/55 mt-1 leading-relaxed">
+        Ph.D. candidate in Astrophysics<br />Johns Hopkins University
       </div>
     </div>
     <SideBarMenu sideBarActiveItemID={sideBarActiveItemID} />
-    <SideBarFooter />
   </aside>
 </div>

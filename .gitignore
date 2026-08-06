@@ -1,0 +1,19 @@
+# dependencies — reinstalled with `npm install`, never committed
+node_modules/
+
+# build output — GitHub Actions builds this on every push
+dist/
+.astro/
+
+# LaTeX intermediates from docs/
+docs/*.aux
+docs/*.log
+docs/*.out
+docs/*.fls
+docs/*.fdb_latexmk
+
+# macOS
+.DS_Store
+
+# editor/tooling
+.claude/

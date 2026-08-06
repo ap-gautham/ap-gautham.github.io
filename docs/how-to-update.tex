@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{parskip}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyvrb}
+
+\definecolor{ink}{HTML}{1B1B1A}
+\definecolor{accent}{HTML}{1D4E6F}
+\definecolor{shade}{HTML}{F4F4F1}
+
+\color{ink}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.4em}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.2em}
+
+\setlist[itemize]{leftmargin=1.2em, itemsep=2pt, topsep=3pt}
+\newcommand{\cmd}[1]{\colorbox{shade}{\texttt{\small #1}}}
+% lmodern's typewriter face ligatures `--` into an en-dash, which mangles git
+% flags. \dd prints two literal hyphens.
+\newcommand{\dd}{-\/-}
+\newcommand{\tld}{\char`\~}
+\newcommand{\file}[1]{\texttt{\small #1}}
+
+\pagestyle{empty}
+
+\begin{document}
+
+{\LARGE\bfseries Updating ap-gautham.github.io}\\[2pt]
+{\color{gray}\small A short guide to editing, previewing and publishing the site. Last revised August 2026.}
+
+\vspace{0.6em}
+\hrule
+\vspace{0.4em}
+
+\section{One-time setup}
+
+The site is an \href{https://astro.build}{Astro} project. You need Node.js (v20 or newer).
+
+\begin{itemize}
+  \item Clone it: \cmd{git clone git@github.com:ap-gautham/ap-gautham.github.io.git}
+  \item Install dependencies once: \cmd{npm install}
+\end{itemize}
+
+\section{Preview while you edit}
+
+From the project folder:
+
+\begin{itemize}
+  \item Start the dev server: \cmd{npm run dev}
+  \item Open \url{http://localhost:4321} in a browser. Saved edits reload instantly.
+  \item Stop it with Ctrl+C.
+  \item Before pushing, check a real build works: \cmd{npm run build}
+\end{itemize}
+
+If the build fails, the error message names the file and line. Fix it and build again --- a broken
+build means GitHub will refuse to deploy.
+
+\section{Where everything lives}
+
+\begin{itemize}
+  \item \file{src/pages/} --- one file per page. \file{index.astro} is the home page,
+        \file{publications.astro}, \file{cv.astro}, \file{art.astro}, and
+        \file{random-walk/} for the side projects. A new file here becomes a new URL automatically.
+  \item \file{src/data/publications.ts} --- the publication list, in one place.
+  \item \file{src/components/SideBarMenu.astro} --- the left-hand menu links.
+  \item \file{tailwind.config.cjs} --- all site colours, in the \texttt{paper} theme block.
+  \item \file{src/styles/global.css} --- shared styling (headings, cards, links).
+  \item \file{public/} --- images, PDFs, anything served as-is. A file at
+        \file{public/foo.png} is reachable at \file{/foo.png}.
+\end{itemize}
+
+\section{Common edits}
+
+\subsection{Update the CV}
+Replace \file{public/Gautham\_Adamane\_Pallathadka\_CV.pdf} with the new file, keeping the same
+name. The CV page needs no change.
+
+\subsection{Add a publication}
+Open \file{src/data/publications.ts}, copy an existing entry, and put it at the top of its year.
+Fill in \texttt{title}, \texttt{authors} (wrap your own name in \texttt{**double asterisks**}),
+\texttt{venue}, \texttt{year}, \texttt{url}, and \texttt{role} (\texttt{"first"},
+\texttt{"equal"} or \texttt{"co"}). Add \texttt{note: "under review"} if relevant. The
+publications page rebuilds itself from this list.
+
+\subsection{Change the two papers highlighted on the home page}
+Edit the \texttt{highlights} array at the top of \file{src/pages/index.astro}. Drop the new figure
+into \file{public/pub/} and point \texttt{img} at it.
+
+\subsection{Add artwork}
+Put the image in \file{public/art/} and add its filename to the \texttt{gallery} list at the top of
+\file{src/pages/art.astro}. To change the featured piece, edit \texttt{featured}.
+
+\subsection{Add a Random Walk page}
+Create \file{src/pages/random-walk/my-topic.astro} --- copy \file{palate.astro} as a starting
+point --- then add an entry to the \texttt{entries} array in
+\file{src/pages/random-walk/index.astro} so it shows up in the list.
+
+\subsection{Change the menu}
+Edit the \texttt{links} array at the top of \file{src/components/SideBarMenu.astro}.
+
+\section{Publish}
+
+Pushing to \texttt{main} triggers a GitHub Action that builds and deploys the site. There is
+nothing to upload by hand.
+
+\begin{itemize}
+  \item See what changed: \cmd{git status}
+  \item Stage everything: \cmd{git add -A}
+  \item Commit with a message: \cmd{git commit -m "Add 2026 papers"}
+  \item Push: \cmd{git push}
+\end{itemize}
+
+The live site updates in one to two minutes. Watch progress under the \textbf{Actions} tab at
+\url{https://github.com/ap-gautham/ap-gautham.github.io/actions}. If the action fails, the site
+stays on its previous version --- nothing breaks publicly.
+
+\section{Undoing things}
+
+\begin{itemize}
+  \item Discard uncommitted edits to one file: \cmd{git checkout \dd{} path/to/file}
+  \item Discard all uncommitted edits: \cmd{git reset \dd hard}
+  \item Go back to the pre-redesign version:
+        \cmd{git checkout backup-pre-redesign-2026-08-06} \\
+        (that branch is a snapshot of the old site; a tarball also sits one folder above the
+        project as \file{ap-gautham.github.io\_backup\_2026-08-06.tar.gz})
+  \item Undo the last commit but keep the edits: \cmd{git reset \dd soft HEAD\tld 1}
+\end{itemize}
+
+\end{document}

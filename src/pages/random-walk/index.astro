@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+// Add an entry here when you add a page under src/pages/random-walk/.
+const entries = [
+  {
+    href: "/random-walk/palate",
+    title: "Palate — predicting how you'll rate a film",
+    blurb:
+      "12.5 million ratings, three models, and how few of your own ratings it takes to beat the crowd average.",
+    tag: "Machine learning",
+  },
+  {
+    href: "/random-walk/ai-scaling",
+    title: "How small can a smart model get?",
+    blurb:
+      "Open-weight model scores against parameter count since the first DeepSeek moment, and what the trend implies for laptops.",
+    tag: "LLMs",
+  },
+];
+---
+
+<BaseLayout title="Random Walk" sideBarActiveItemID="random">
+  <h1 class="text-2xl font-semibold tracking-tight">Random Walk</h1>
+  <p class="prose-body text-[0.95rem] mt-3">
+    Side projects and short analyses that have nothing to do with white dwarfs. Mostly things I got
+    curious about and pushed until there was a plot.
+  </p>
+
+  <div class="mt-9 space-y-3">
+    {
+      entries.map((e) => (
+        <a href={e.href} class="flat-card block p-5">
+          <div class="eyebrow">{e.tag}</div>
+          <div class="font-display text-[1.05rem] font-semibold mt-1.5">{e.title}</div>
+          <div class="prose-body text-[0.9rem] mt-1.5">{e.blurb}</div>
+        </a>
+      ))
+    }
+  </div>
+</BaseLayout>

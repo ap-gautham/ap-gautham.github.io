@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PublicationItem from "../components/PublicationItem.astro";
+import { publications } from "../data/publications";
+
+const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
+const firstAuthorCount = publications.filter((p) => p.role === "first").length;
+---
+
+<BaseLayout title="Publications" sideBarActiveItemID="papers">
+  <h1 class="text-2xl font-semibold tracking-tight">Publications</h1>
+  <p class="prose-body text-[0.95rem] mt-3">
+    {publications.length} papers, {firstAuthorCount} as first author. The complete and
+    always-current lists live on <a
+      href="https://scholar.google.com/citations?user=kkTqe-MAAAAJ&hl=en"
+      target="_blank"
+      class="content-link">Google Scholar</a
+    > and <a href="https://orcid.org/0000-0002-5864-1332" target="_blank" class="content-link">ORCID</a>.
+  </p>
+
+  <div class="mt-10 space-y-9">
+    {
+      years.map((year) => (
+        <section>
+          <div class="eyebrow mb-2">{year}</div>
+          <div>
+            {publications
+              .filter((p) => p.year === year)
+              .map((pub) => (
+                <PublicationItem pub={pub} />
+              ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="mt-12">
+    <div class="eyebrow mb-2">Unpublished</div>
+    <div class="pub-item">
+      <div class="pub-title">Particle Production in Curved Space: Instanton Formalism</div>
+      <div class="pub-authors mt-1">
+        <span class="me">Adamane Pallathadka, G.</span>, Kothawala, D.
+      </div>
+      <div class="pub-meta">Master's thesis, IIT Madras · 2021</div>
+    </div>
+  </section>
+</BaseLayout>

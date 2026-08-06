@@ -2,11 +2,13 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title = "404: Not Found" includeSidebar={false}>
-  <div class="text-center">
-    <h1 class="text-9xl font-bold mb-4">🏝</h1>
-    <h1 class="text-9xl font-bold mb-2">404</h1>
-    <h3 class="text-2xl">The page you're looking for couldn't be found.</h3>
-    <a class="btn btn-accent mt-9" href="/">Home</a>
+<BaseLayout title="404: Not Found">
+  <div class="py-16">
+    <div class="eyebrow">404</div>
+    <h1 class="text-2xl font-semibold tracking-tight mt-2">Page not found</h1>
+    <p class="prose-body text-[0.95rem] mt-3">
+      That page doesn't exist — it may have moved. Try the menu, or start from the beginning.
+    </p>
+    <a class="btn btn-sm btn-outline mt-6" href="/">Home</a>
   </div>
 </BaseLayout>

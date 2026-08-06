@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="How small can a smart model get?" sideBarActiveItemID="random">
+  <a href="/random-walk" class="text-xs text-base-content/50 hover:text-primary">← Random Walk</a>
+
+  <h1 class="text-2xl font-semibold tracking-tight mt-3">How small can a smart model get?</h1>
+  <p class="text-sm text-base-content/55 mt-1">
+    Open-weight model size vs. capability, Dec 2024 – Jul 2026
+  </p>
+
+  <div class="prose-body text-[0.95rem] mt-6 space-y-4">
+    <p>
+      With the release of DeepSeek V4 I wanted to see how model sizes are trending over time. What
+      surprised me is that DeepSeek V4 Flash is extremely capable and small enough to run on a setup
+      you could build for under $50,000 — expensive, but not a datacentre. So I pulled together the
+      open-weight models with published parameter counts and their current
+      <a href="https://artificialanalysis.ai" target="_blank" class="content-link"
+        >Artificial Analysis</a
+      > Intelligence Index scores, and made the two plots below with Opus/Sonnet 5.
+    </p>
+    <p>
+      I am not an expert in LLMs, and there are surely physical limits to how much you can squeeze
+      into a small model. But I don't know how close we are to them — small models may have a long
+      way to go before saturating. If the trend holds, we should have Opus 4.5–level models
+      (roughly an AA score near 40) running on an ordinary MacBook Air or Pro by this time next year.
+    </p>
+  </div>
+
+  <figure class="mt-10">
+    <div class="figure-frame">
+      <img src="/random/ai_scaling_fig1.png" alt="AA score over time by parameter-count bin" loading="lazy" />
+    </div>
+    <figcaption class="figure-caption">
+      <strong>Figure 1.</strong> Score against release date for 101 open-weight models, grouped by
+      total parameter count; marker area is the actual size. The orange step is the running maximum
+      over closed frontier models, which don't publish their sizes. Every bin is climbing, and the
+      small ones are climbing fastest.
+    </figcaption>
+  </figure>
+
+  <figure class="mt-10">
+    <div class="figure-frame">
+      <img src="/random/ai_scaling_fig2.png" alt="Iso-score contours over time and model size" loading="lazy" />
+    </div>
+    <figcaption class="figure-caption">
+      <strong>Figure 2.</strong> The same data as a fitted surface: contours of equal score over
+      time and model size. They fall about 1.7 decades per year — roughly 50× fewer parameters for
+      the same score, one year later. Black steps are the smallest model actually observed at each
+      score, with no fitting; dashed lines are what fits in a given device at 4-bit.
+    </figcaption>
+  </figure>
+
+  <div class="prose-body text-[0.9rem] mt-8 flat-card p-5">
+    <p class="text-base-content/60">
+      Caveats: I don't trust the trend above a score of 40 — there are very few data points up
+      there. Some scores are Artificial Analysis estimates rather than measured runs, reasoning and
+      non-reasoning variants are a several-point confound, and release date is not the same as
+      training-compute date. The device lines count weights only; KV cache and context sit on top.
+    </p>
+  </div>
+</BaseLayout>

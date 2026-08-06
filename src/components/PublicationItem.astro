@@ -1,0 +1,31 @@
+---
+import { roleLabel, type Publication } from "../data/publications";
+
+const { pub } = Astro.props as { pub: Publication };
+
+// Authors are stored with the site owner's name wrapped in **double asterisks**.
+const authorParts = pub.authors.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
+---
+
+<div class="pub-item">
+  <div class="pub-title">
+    <a href={pub.url} target="_blank" class="content-link">{pub.title}</a>
+    {
+      pub.role !== "co" && (
+        <span class="badge badge-sm badge-outline align-middle ml-1.5 text-[0.68rem] font-normal">
+          {roleLabel[pub.role]}
+        </span>
+      )
+    }
+  </div>
+  <div class="pub-authors mt-1">
+    {
+      authorParts.map((part) =>
+        part.startsWith("**") ? <span class="me">{part.slice(2, -2)}</span> : <span>{part}</span>
+      )
+    }
+  </div>
+  <div class="pub-meta">
+    {pub.venue} · {pub.year}{pub.note && <span class="italic"> · {pub.note}</span>}
+  </div>
+</div>

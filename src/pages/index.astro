@@ -1,82 +1,94 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import HorizontalCard from "../components/HorizontalCard.astro";
-import { getCollection } from "astro:content";
-import createSlug from "../lib/createSlug"
 
-const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-const last_posts = posts.slice(0, 3);
+// The two papers highlighted below. Update these (and the figures in
+// public/pub/) when a newer paper comes out.
+const highlights = [
+  {
+    eyebrow: "Latest first-author paper",
+    title: "Presaging Doppler beaming discoveries of double white dwarfs during the Rubin LSST era",
+    venue: "arXiv:2602.13137 · 2026 · under review",
+    url: "https://doi.org/10.48550/arXiv.2602.13137",
+    summary:
+      "Binary population synthesis fed through a model of the Rubin Observatory's survey shows LSST should recover at least 287 short-period double white dwarfs from Doppler beaming alone, 47 of them detectable by LISA.",
+    img: "/pub/lsst_dwd_skymap.png",
+    caption:
+      "Simulated double white dwarfs recovered by LSST, over the survey footprint. Figure from the paper.",
+  },
+  {
+    eyebrow: "Latest co-authored paper",
+    title: "ASASSN-24fw: Candidate gas-rich circumsecondary disk occultation of a main-sequence star",
+    venue: "The Astronomical Journal, 171, 95 · 2026",
+    url: "https://doi.org/10.3847/1538-3881/ae1fd9",
+    summary:
+      "A main-sequence star dimmed by four magnitudes for 8.5 months; spectroscopy through the event points to a gas-rich disk around an unseen companion, with two matching eclipses recovered on 1937 and 1981 photographic plates.",
+    img: "/pub/asassn24fw_lightcurve.png",
+    caption:
+      "Historic and modern photometry phase-folded on the 16,000-day period. Figure from the paper.",
+  },
+];
 ---
 
 <BaseLayout sideBarActiveItemID="home">
-
-  <div class="pb-12 mt-5">
-    <div class="text-xl py-1 text-primary font-medium">Namaste!</div>
-    <div class="text-5xl font-bold">I am Gautham Adamane Pallathadka</div>
-    <div class="text-3xl py-3 font-bold text-base-content/80">Astrophysicist (and an amateur artist, tennis player, chess player .... )</div>
-    <div class="py-2">
-      <text class="text-lg text-base-content/70">
-        I am currently pursing Ph.D. at Johns Hopkins University working on the discovery and characterization of white dwarf binaries.
-      </text>
-
+  <section class="mb-14">
+    <h1 class="text-3xl font-semibold tracking-tight">Gautham Adamane Pallathadka</h1>
+    <p class="text-base text-base-content/60 mt-1.5">
+      Ph.D. candidate in Astrophysics, Johns Hopkins University
+    </p>
+    <div class="prose-body mt-6 space-y-4 text-[0.98rem]">
+      <p>
+        I work on the discovery and characterisation of white dwarf binaries — the compact,
+        short-period systems that are the leading candidates for Type&nbsp;Ia supernova progenitors and
+        the most common gravitational-wave sources in the Milky Way. Most of my time goes into large,
+        noisy spectroscopic and photometric surveys: SDSS-V today, Rubin LSST next.
+      </p>
+      <p>
+        Broadly, I am interested in binary star evolution and the mass-transfer phases that shape it,
+        especially the common envelope. Outside physics I paint, play tennis and chess, and
+        occasionally take a <a href="/random-walk" class="content-link">random walk</a> through
+        whatever data has caught my attention.
+      </p>
     </div>
-<!--    <div class="mt-8">
-      <a class="btn" href="https://www.linkedin.com/in/gautham-adamane-pallathadka-4b271b1b7" target="_blank"> Let's connect on Linkedin!</a>
+    <div class="mt-7 flex flex-wrap gap-2">
+      <a class="btn btn-sm btn-outline" href="/cv">CV</a>
+      <a class="btn btn-sm btn-outline" href="/publications">Publications</a>
+      <a class="btn btn-sm btn-ghost" href="mailto:gadaman1@jh.edu">gadaman1@jh.edu</a>
     </div>
--->
-  </div>
+  </section>
 
-  <div>
-    <div class="text-3xl w-full font-bold mb-2 section-heading">My recent publications: </div>
-  </div>
-  <br>
-  <HorizontalCard
-    title="Double White Dwarf Binaries in SDSS-V DR19 : The discovery of a rare DA+DQ white dwarf binary with 31 hour orbital period"
-    img="/publication.jpg"
-    desc="We discover a rare DA+DQ DWD binary with 31 hour orbital period, which is only fourth such system know. Read the paper here!"
-    url="https://ui.adsabs.harvard.edu/abs/2025arXiv250711618A/abstract"
-    badge=""
-  />
-  <div class="divider my-0"></div>
+  <section>
+    <h2 class="section-heading">Recent work</h2>
+    <div class="space-y-10">
+      {
+        highlights.map((h) => (
+          <article>
+            <div class="eyebrow">{h.eyebrow}</div>
+            <h3 class="text-[1.1rem] font-semibold leading-snug mt-1.5">
+              <a href={h.url} target="_blank" class="content-link">
+                {h.title}
+              </a>
+            </h3>
+            <div class="pub-meta">{h.venue}</div>
+            <p class="prose-body text-[0.95rem] mt-3">{h.summary}</p>
+            <figure class="mt-4">
+              <div class="figure-frame">
+                <img src={h.img} alt={h.caption} loading="lazy" />
+              </div>
+              <figcaption class="figure-caption">{h.caption}</figcaption>
+            </figure>
+          </article>
+        ))
+      }
+    </div>
 
- <HorizontalCard
-    title="Discovery of a Proto–White Dwarf with a Massive Unseen Companion "
-    img="/publication.jpg"
-    desc="We discovered a binary with a low-mass WD orbiting an extremely massive companion (likely a near-chandrasekhar mass WD) with a 36 hour orbital period. Read the paper here!"
-    url="https://ui.adsabs.harvard.edu/abs/2024ApJ...968...42A/abstract"
-    badge=""
-  />
-  <div class="divider my-0"></div>
-
-<div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-4">
-  <a class="btn btn-glow whitespace-normal h-auto" href="https://scholar.google.com/citations?user=kkTqe-MAAAAJ&hl=en" target="_blank">You can find my full list of publications on Google Scholar!</a>
-  <a class="btn btn-glow whitespace-normal h-auto" href="https://orcid.org/0000-0002-5864-1332" target="_blank">You can also find it on ORCID!</a>
-</div>
-
-
-
-
-<!--
-  <div>
-    <div class="text-3xl w-full font-bold mb-5 mt-10">Latest from blog</div>
-  </div>
-
-  {
-    last_posts.map((post) => (
-      <>
-        <HorizontalCard
-          title={post.data.title}
-          img={post.data.heroImage}
-          desc={post.data.description}
-          url={"/blog/" + createSlug(post.data.title, post.slug)}
-          target="_self"
-          badge={post.data.badge}
-        />
-        <div class="divider my-0" />
-      </>
-    ))
-  }
-
--->
+    <div class="mt-10 flex flex-wrap gap-2">
+      <a class="btn btn-sm btn-outline" href="/publications">All publications</a>
+      <a
+        class="btn btn-sm btn-ghost"
+        href="https://scholar.google.com/citations?user=kkTqe-MAAAAJ&hl=en"
+        target="_blank">Google Scholar</a
+      >
+      <a class="btn btn-sm btn-ghost" href="https://orcid.org/0000-0002-5864-1332" target="_blank">ORCID</a>
+    </div>
+  </section>
 </BaseLayout>

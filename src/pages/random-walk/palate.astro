@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Palate" sideBarActiveItemID="random">
+  <a href="/random-walk" class="text-xs text-base-content/50 hover:text-primary">← Random Walk</a>
+
+  <h1 class="text-2xl font-semibold tracking-tight mt-3">Palate</h1>
+  <p class="text-sm text-base-content/55 mt-1">
+    Movie rating prediction · Python, XGBoost, PyTorch, collaborative filtering
+  </p>
+
+  <div class="prose-body text-[0.95rem] mt-6 space-y-4">
+    <p>
+      Palate predicts the rating <em>you</em> would give a film, rather than the rating the average
+      viewer gave it. It runs over two real datasets — 1.40&nbsp;million Rotten Tomatoes critic
+      ratings and 11.08&nbsp;million Letterboxd user ratings, 12.48&nbsp;million in total — with
+      explicit train/held-out splits.
+    </p>
+    <p>
+      Three models are benchmarked against a plain mean-score baseline: an interpretable
+      similarity-based analytic model, gradient-boosted trees (XGBoost), and a small PyTorch neural
+      network. A collaborative-filtering step picks the nearest-neighbour films for a user to rate,
+      which improves the input signal the prediction models get. An error attribution showed most of
+      the gain comes from calibrating the score scale, with taste matching contributing less at this
+      sample size.
+    </p>
+  </div>
+
+  <div class="mt-6">
+    <a class="btn btn-sm btn-outline" href="https://ap-gautham.github.io/palate/" target="_blank">
+      Try the web app →
+    </a>
+  </div>
+
+  <figure class="mt-10">
+    <div class="figure-frame">
+      <img src="/random/palate_rmse_vs_n.png" alt="RMSE versus number of user ratings for three models" loading="lazy" />
+    </div>
+    <figcaption class="figure-caption">
+      Held-out RMSE against <em>n</em>, the number of ratings a user has already supplied (Rotten
+      Tomatoes design; shaded bands are the spread over resampled profiles). XGBoost and the neural
+      network are already better than the crowd average at n&nbsp;=&nbsp;3, and stay close to each
+      other throughout. The analytic similarity model starts far worse but improves steeply, passing
+      the baseline somewhere in the low tens of ratings.
+    </figcaption>
+  </figure>
+</BaseLayout>

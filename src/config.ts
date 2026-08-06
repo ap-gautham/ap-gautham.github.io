@@ -1,7 +1,6 @@
-// Place any global data in this file.
-// You can import this data from anywhere in your site by using the `import` keyword.
+// Global site data, importable from anywhere with `import { SITE_TITLE } from "../config"`.
 
-export const SITE_TITLE = "Gautham's Website";
-export const SITE_DESCRIPTION = "This is Gautham Adamane Pallathadka's personal website highlighting academic qualifications";
-export const GENERATE_SLUG_FROM_TITLE = true
-export const TRANSITION_API = true
+export const SITE_TITLE = "Gautham Adamane Pallathadka";
+export const SITE_DESCRIPTION =
+  "Personal site of Gautham Adamane Pallathadka — Ph.D. candidate in astrophysics at Johns Hopkins University, working on white dwarf binaries.";
+export const TRANSITION_API = true;

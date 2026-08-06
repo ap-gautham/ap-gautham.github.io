@@ -1,169 +1,66 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+// The featured piece, then the gallery in the order you want it shown.
+// To add work: drop the file in public/art/ and add its filename here.
+const featured = "28.jpg";
+const gallery = [
+  "1.png", "15.png", "17.png", "18.png", "19.png", "26.png", "16.png",
+  "11.png", "12.png", "14.png", "13.png", "3.png", "23.png", "21.png",
+  "22.png", "6.png", "7.png", "9.png", "2.png", "4.png", "8.png",
+  "10.png", "24.png", "5.png", "25.png", "20.png", "27.png",
+];
+const selfPortrait = "0.png";
 ---
 
-<BaseLayout title="Art" sideBarActiveItemID="projects">
-  <div class="text-3xl w-full font-bold mb-2">My sketches and paintings from over the years!</div>
+<BaseLayout title="Art" sideBarActiveItemID="art">
+  <h1 class="text-2xl font-semibold tracking-tight">Art</h1>
+  <p class="prose-body text-[0.95rem] mt-3">
+    Sketches and paintings from over the years. Click any piece to open it larger.
+  </p>
 
-  <div class="featured-latest text-center mt-6">
-    <div class="text-2xl font-bold mb-2">My latest work</div>
-    <a href="/art/28.jpg" class="glightbox" data-gallery="gallery1">
-      <img src="/art/28.jpg" alt="Latest work" loading="lazy" class="featured-img mx-auto w-1/4 h-auto" />
+  <figure class="mt-9">
+    <div class="eyebrow mb-2">Latest work</div>
+    <a href={`/art/${featured}`} class="glightbox block" data-gallery="art">
+      <img src={`/art/${featured}`} alt="Latest work" loading="lazy" class="art-featured" />
     </a>
+  </figure>
+
+  <div class="masonry-gallery mt-10">
+    {
+      gallery.map((f, i) => (
+        <div class="masonry-item">
+          <a href={`/art/${f}`} class="glightbox" data-gallery="art">
+            <img src={`/art/${f}`} alt={`Artwork ${i + 1}`} loading="lazy" />
+          </a>
+        </div>
+      ))
+    }
   </div>
 
-  <div class="masonry-gallery mt-6">
-    
-    <div class="masonry-item">
-      <a href="/art/1.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/1.png" alt="Image 1" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/15.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/15.png" alt="Image 15" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/17.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/17.png" alt="Image 17" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/18.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/18.png" alt="Image 18" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/19.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/19.png" alt="Image 19" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/26.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/26.png" alt="Image 26" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/16.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/16.png" alt="Image 16" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/11.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/11.png" alt="Image 11" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/12.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/12.png" alt="Image 12" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/14.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/14.png" alt="Image 14" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/13.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/13.png" alt="Image 13" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/3.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/3.png" alt="Image 3" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/23.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/23.png" alt="Image 23" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/21.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/21.png" alt="Image 21" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/22.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/22.png" alt="Image 22" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/6.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/6.png" alt="Image 6" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/7.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/7.png" alt="Image 7" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/9.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/9.png" alt="Image 9" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/2.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/2.png" alt="Image 2" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/4.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/4.png" alt="Image 4" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/8.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/8.png" alt="Image 8" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/10.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/10.png" alt="Image 10" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/24.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/24.png" alt="Image 24" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/5.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/5.png" alt="Image 5" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/25.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/25.png" alt="Image 25" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/20.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/20.png" alt="Image 20" loading="lazy" />
-      </a>
-    </div>
-    <div class="masonry-item">
-      <a href="/art/27.png" class="glightbox" data-gallery="gallery1">
-        <img src="/art/27.png" alt="Image 27" loading="lazy" />
-      </a>
-    </div>
-  </div>
-
-  <div class="mt-8 text-center">
-    <div class="text-2xl font-bold">Oh, and I didn't forget to draw myself ...</div>
-    <a href="/art/0.png" class="glightbox" data-gallery="gallery1">
-      <img src="/art/0.png" alt="Myself!" loading="lazy" class="myself-img" />
+  <figure class="mt-12">
+    <div class="eyebrow mb-2">And one of myself</div>
+    <a href={`/art/${selfPortrait}`} class="glightbox block" data-gallery="art">
+      <img src={`/art/${selfPortrait}`} alt="Self portrait" loading="lazy" class="art-self" />
     </a>
-    <div class="text-base mt-1">(confused by the world, as always!)</div>
-  </div>
+    <figcaption class="figure-caption">Confused by the world, as always.</figcaption>
+  </figure>
 
   <style>
+    .art-featured,
+    .art-self {
+      display: block;
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      border: 1px solid oklch(var(--b3));
+      border-radius: 0.375rem;
+      background: #fff;
+    }
+
     .masonry-gallery {
       columns: 2;
       column-gap: 1rem;
-      margin-top: 1.5rem;
     }
 
     .masonry-item {
@@ -175,66 +72,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       width: 100%;
       height: auto;
       display: block;
-      border-radius: 4px;
-      border: 2px solid rgb(255, 255, 255);
-      box-shadow: 0 0 3px 0px rgba(223, 219, 195, 0.84);
-      transition: box-shadow 0.3s ease, border-color 0.3s ease;
-      cursor: pointer;
+      border: 1px solid oklch(var(--b3));
+      border-radius: 0.375rem;
+      background: #fff;
+      cursor: zoom-in;
+      transition: border-color 0.15s ease;
     }
 
     .masonry-item img:hover {
-      border-color: rgba(255, 255, 255, 0.9);
-      box-shadow: 0 0 20px 5px rgba(237, 216, 98, 0.4);
-    }
-
-    @media (max-width: 768px) {
-      .masonry-gallery {
-        columns: 2;
-      }
-    }
-
-    .featured-img {
-      display: block;
-      margin: 0.5rem auto 1.5rem auto;
-      max-width: 900px;
-      width: 50%;
-      height: auto;
-      border-radius: 6px;
-      border: 3px solid rgb(255, 255, 255);
-      box-shadow: 0 8px 30px -6px rgba(0,0,0,0.5), 0 0 6px 0 rgba(223,219,195,0.7);
-      transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.15s ease;
-      cursor: pointer;
-    }
-
-    .featured-img:hover {
-      border-color: rgba(255,255,255,0.95);
-      box-shadow: 0 12px 40px -6px rgba(0,0,0,0.6), 0 0 30px 6px rgba(237,216,98,0.18);
-      transform: translateY(-2px);
-    }
-
-    @media (max-width: 768px) {
-      .featured-img {
-        width: 100%;
-        max-width: 90%;
-      }
-    }
-
-    .myself-img {
-      display: block;
-      margin: 1rem auto;
-      max-width: 400px;
-      width: 100%;
-      height: auto;
-      border-radius: 4px;
-      border: 2px solid rgb(255, 255, 255);
-      box-shadow: 0 0 3px 0px rgba(223, 219, 195, 0.84);
-      transition: box-shadow 0.3s ease, border-color 0.3s ease;
-      cursor: pointer;
-    }
-
-    .myself-img:hover {
-      border-color: rgba(255, 255, 255, 0.9);
-      box-shadow: 0 0 20px 10px rgba(225, 203, 79, 0.4);
+      border-color: oklch(var(--p) / 0.5);
     }
 
     @media (max-width: 480px) {
@@ -245,15 +91,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   </style>
 
   <script>
-    import GLightbox from 'glightbox';
-    import 'glightbox/dist/css/glightbox.min.css';
+    import GLightbox from "glightbox";
+    import "glightbox/dist/css/glightbox.min.css";
 
-    const lightbox = GLightbox({
-      selector: '.glightbox',
-      touchNavigation: true,
-      loop: true,
-      closeButton: true,
-      zoomable: true,
-    });
+    GLightbox({ selector: ".glightbox", touchNavigation: true, loop: true, zoomable: true });
   </script>
 </BaseLayout>
