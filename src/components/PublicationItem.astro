@@ -26,6 +26,7 @@ const authorParts = pub.authors.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
     }
   </div>
   <div class="pub-meta">
+    {pub.preprint && <span class="pub-preprint">Preprint</span>}
     {pub.venue} · {pub.year}{pub.note && <span class="italic"> · {pub.note}</span>}
   </div>
 </div>

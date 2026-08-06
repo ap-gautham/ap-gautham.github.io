@@ -1,6 +1,7 @@
 // Single source of truth for the publication list.
-// To add a paper: copy an entry, put it at the top of its group, and fill in the
-// fields. `role` drives the badge; `url` is what the title links to.
+// To add a paper: copy an entry, put it at the top of its year, and fill in the
+// fields. `role` drives the badge; `url` is what the title links to. Set
+// `preprint: true` while it is on arXiv only — published papers say nothing.
 
 export type Role = "first" | "equal" | "co";
 
@@ -11,7 +12,8 @@ export interface Publication {
   year: number;
   url: string;
   role: Role;
-  note?: string;            // e.g. "under review"
+  preprint?: boolean;       // true if not yet in a journal — shown as a "Preprint" tag
+  note?: string;            // e.g. "under review", "accepted"
 }
 
 export const publications: Publication[] = [
@@ -23,6 +25,7 @@ export const publications: Publication[] = [
     year: 2026,
     url: "https://doi.org/10.48550/arXiv.2602.13137",
     role: "first",
+    preprint: true,
     note: "under review",
   },
   {
@@ -75,7 +78,7 @@ export const publications: Publication[] = [
     year: 2026,
     url: "https://scholar.google.com/citations?user=kkTqe-MAAAAJ&hl=en",
     role: "co",
-    note: "under review",
+    preprint: true,
   },
   {
     title:
@@ -101,6 +104,7 @@ export const publications: Publication[] = [
     year: 2025,
     url: "https://doi.org/10.48550/arXiv.2507.07093",
     role: "co",
+    preprint: true,
     note: "accepted, AAS journals",
   },
   {
